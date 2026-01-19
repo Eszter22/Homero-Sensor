@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Eszter Markos",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 10.2, "left": -10.2, "attrs": {} },
+    { "type": "board-ds18b20", "id": "temp1", "top": 142.87, "left": 359.28, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -535,
+      "left": 642.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -80.4,
+      "left": 176.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24.85,
+      "left": 249.6,
+      "attrs": { "value": "220000" }
+    }
+  ],
+  "connections": [
+    [ "uno:GND.1", "r1:1", "black", [ "v0" ] ],
+    [ "uno:5V", "temp1:VCC", "red", [ "v0" ] ],
+    [ "temp1:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "uno:2", "temp1:DQ", "green", [ "v0" ] ],
+    [ "led1:A", "uno:13", "green", [ "v0" ] ],
+    [ "r1:2", "led1:C", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
